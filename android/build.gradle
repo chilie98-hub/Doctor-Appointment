@@ -1,3 +1,5 @@
+// android/build.gradle  (ROOT of android project)
+
 buildscript {
     ext {
         buildToolsVersion = "36.0.0"
@@ -12,10 +14,15 @@ buildscript {
         mavenCentral()
     }
     dependencies {
+        // Ye teen line BAHUT important hain, inke bina
+        // "Plugin with id 'com.android.application' not found" aata hai
         classpath("com.android.tools.build:gradle")
         classpath("com.facebook.react:react-native-gradle-plugin")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
     }
 }
 
-apply plugin: "com.facebook.react.rootproject"
+// ⚠️ IMPORTANT:
+// - Yaha koi 'apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"' NAHI hoga
+// - Yaha koi project.ext.vectoricons wala block NAHI hoga
+// - Sirf upar ka buildscript block hi rahega, aur kuch nahi
